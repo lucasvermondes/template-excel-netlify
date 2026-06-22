@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Access Request Excel → Template v4</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Vallourec helper</p>
+      <h1>Excel → Template de Onboarding / Offboarding v4</h1>
+      <p>Detecta <strong>Add</strong> como onboarding e <strong>Delete</strong> como offboarding. A aba Application Request padrão não força mais offboarding apenas por conter rótulos de delete.</p>
+    </section>
+    <section class="grid">
+      <div class="card">
+        <h2>1. Entrada</h2>
+        <label class="label">Tipo</label>
+        <select id="mode">
+          <option value="auto" selected>Detectar automaticamente</option>
+          <option value="onboarding">Forçar Onboarding</option>
+          <option value="offboarding">Forçar Offboarding</option>
+        </select>
+        <label class="drop" for="fileInput">
+          <input id="fileInput" type="file" accept=".xlsx,.xls,.csv" />
+          <span>Selecionar Excel</span>
+          <small>Processado localmente no navegador.</small>
+        </label>
+        <div class="or"><span>ou</span></div>
+        <label class="label" for="pasteInput">Cole células copiadas do Excel</label>
+        <textarea id="pasteInput" placeholder="Cole a aba PersonnelInfo. Para Offboarding, cole também a parte superior da aba Application Request..."></textarea>
+        <div class="miniGrid">
+          <label>Internet<select id="internet"><option selected>Yes</option><option>No</option></select></label>
+          <label>VPN<select id="vpn"><option>Yes</option><option selected>No</option></select></label>
+          <label>O365<select id="license"><option selected>E1</option><option>E3</option></select></label>
+        </div>
+        <div class="actions">
+          <button id="generateBtn">Gerar template</button>
+          <button id="clearBtn" class="secondary">Limpar</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="outputHead">
+          <h2>2. Resultado</h2>
+          <div class="actions topActions">
+            <button id="copyBtn" class="secondary">Copiar</button>
+            <button id="downloadBtn" class="secondary">Baixar .txt</button>
+          </div>
+        </div>
+        <textarea id="output" class="output" spellcheck="false">O template aparecerá aqui...</textarea>
+        <div id="warnings" class="warnings"></div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
